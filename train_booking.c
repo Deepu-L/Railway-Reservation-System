@@ -1,441 +1,186 @@
-/*
- * Railway Reservation and Waiting List System
- * Course: Project Management using Git (25BCSL307A)
- * Author: Deepu L (USN: 1AM25AI037)
- * Dept. of Artificial Intelligence & Machine Learning
- * AMC Engineering College, Bengaluru
- */
-
-#include <ctype.h>
+/* Railway Reservation and Waiting List System - Deepu L (1AM25AI037) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-#define SEAT_CAPACITY   6
-#define WAITLIST_LIMIT  5
-#define NAME_SIZE       48
-#define CITY_SIZE       28
-#define PNR_SIZE        16
-#define LINE_SIZE       128
-#define TRAIN_LABEL     "16517 - KSR Bengaluru Express"
-#define COACH_CODE      "C1"
+#define SEAT_CAP   6
+#define WAIT_CAP   5
+#define TRAIN_NAME "16517 - KSR Bengaluru Express"
 
 typedef struct {
-    int travelerId;
-    int age;
-    char pnr[PNR_SIZE];
-    char fullName[NAME_SIZE];
-    char source[CITY_SIZE];
-    char destination[CITY_SIZE];
+    int id, age;
+    char pnr[12], name[40], src[24], dst[24];
 } Traveler;
 
 typedef struct {
-    char seatCode[8];
-    int isBooked;
-    Traveler occupant;
+    char code[8]; int booked; Traveler t;
 } CoachSeat;
 
-typedef struct QueueNode {
-    Traveler traveler;
-    struct QueueNode *next;
-} QueueNode;
+typedef struct Node {
+    Traveler t; struct Node *next;
+} Node;
 
 typedef struct {
-    QueueNode *head;
-    QueueNode *tail;
-    int count;
-} WaitQueue;
-
-typedef struct {
-    CoachSeat seats[SEAT_CAPACITY];
-    WaitQueue waitlist;
-    int nextPnrNum;
+    CoachSeat seats[SEAT_CAP];
+    Node *head, *tail;
+    int waitCount, nextPnr;
 } BookingSystem;
 
-static void trimNewline(char *text) {
-    size_t len = strlen(text);
-    while (len > 0 &&
-           (text[len - 1] == '\n' || text[len - 1] == '\r')) {
-        text[--len] = '\0';
-    }
-}
-
-static int readLine(const char *prompt, char *buffer, size_t size) {
-    if (prompt != NULL) {
-        printf("%s", prompt);
-        fflush(stdout);
-    }
-    if (fgets(buffer, (int)size, stdin) == NULL) {
-        return 0;
-    }
-    trimNewline(buffer);
+static int readLine(const char *msg, char *buf, int n) {
+    printf("%s", msg); fflush(stdout);
+    if (!fgets(buf, n, stdin)) return 0;
+    buf[strcspn(buf, "\r\n")] = '\0';
     return 1;
 }
 
-static int readInteger(const char *prompt, int *outValue) {
-    char line[LINE_SIZE];
-    char *endPtr = NULL;
-    long val;
-
-    while (1) {
-        if (!readLine(prompt, line, sizeof(line))) {
-            return 0;
-        }
-        val = strtol(line, &endPtr, 10);
-        while (endPtr != NULL && isspace((unsigned char)*endPtr)) {
-            endPtr++;
-        }
-        if (endPtr != line && endPtr != NULL && *endPtr == '\0') {
-            *outValue = (int)val;
-            return 1;
-        }
-        printf("  [Error] Please enter a valid integer.\n");
-    }
-}
-
-static int readNonEmpty(const char *prompt, char *dest, size_t size) {
-    char line[LINE_SIZE];
-    while (1) {
-        if (!readLine(prompt, line, sizeof(line))) {
-            return 0;
-        }
-        if (strlen(line) > 0) {
-            strncpy(dest, line, size - 1);
-            dest[size - 1] = '\0';
-            return 1;
-        }
-        printf("  [Error] Input cannot be blank.\n");
-    }
-}
-
-static void initSystem(BookingSystem *sys) {
-    int i;
-    for (i = 0; i < SEAT_CAPACITY; i++) {
-        snprintf(sys->seats[i].seatCode,
-                 sizeof(sys->seats[i].seatCode),
-                 "%s-%02d", COACH_CODE, i + 1);
-        sys->seats[i].isBooked = 0;
-    }
-    sys->waitlist.head = NULL;
-    sys->waitlist.tail = NULL;
-    sys->waitlist.count = 0;
-    sys->nextPnrNum = 5001;
-}
-
-static void generatePnr(BookingSystem *sys, char *buf, size_t size) {
-    snprintf(buf, size, "PNR%d", sys->nextPnrNum++);
-}
-
-static int findOpenSeat(const BookingSystem *sys) {
-    int i;
-    for (i = 0; i < SEAT_CAPACITY; i++) {
-        if (!sys->seats[i].isBooked) {
-            return i;
-        }
-    }
-    return -1;
-}
-
-static int isDuplicateId(const BookingSystem *sys, int id) {
-    int i;
-    QueueNode *curr;
-
-    for (i = 0; i < SEAT_CAPACITY; i++) {
-        if (sys->seats[i].isBooked &&
-            sys->seats[i].occupant.travelerId == id) {
-            return 1;
-        }
-    }
-    for (curr = sys->waitlist.head; curr != NULL; curr = curr->next) {
-        if (curr->traveler.travelerId == id) {
-            return 1;
-        }
+static int readInt(const char *msg, int *out) {
+    char buf[64], *end; long v;
+    while (readLine(msg, buf, sizeof(buf))) {
+        v = strtol(buf, &end, 10);
+        if (end != buf && *end == '\0') { *out = (int)v; return 1; }
+        printf("  [Error] Enter a valid integer.\n");
     }
     return 0;
 }
 
-static int enqueueTraveler(WaitQueue *q, const Traveler *t) {
-    QueueNode *node;
-
-    if (q->count >= WAITLIST_LIMIT) {
-        return 0;
+static void initSystem(BookingSystem *s) {
+    for (int i = 0; i < SEAT_CAP; i++) {
+        snprintf(s->seats[i].code, 8, "C1-%02d", i + 1);
+        s->seats[i].booked = 0;
     }
-    node = (QueueNode *)malloc(sizeof(QueueNode));
-    if (node == NULL) {
-        printf("  [Error] Memory allocation failed.\n");
-        return 0;
-    }
-    node->traveler = *t;
-    node->next = NULL;
-
-    if (q->tail == NULL) {
-        q->head = node;
-        q->tail = node;
-    } else {
-        q->tail->next = node;
-        q->tail = node;
-    }
-    q->count++;
-    return 1;
+    s->head = s->tail = NULL; s->waitCount = 0; s->nextPnr = 5001;
 }
 
-static int dequeueTraveler(WaitQueue *q, Traveler *out) {
-    QueueNode *front;
-
-    if (q->head == NULL) {
-        return 0;
-    }
-    front = q->head;
-    if (out != NULL) {
-        *out = front->traveler;
-    }
-    q->head = front->next;
-    if (q->head == NULL) {
-        q->tail = NULL;
-    }
-    free(front);
-    q->count--;
-    return 1;
+static int isDuplicate(const BookingSystem *s, int id) {
+    for (int i = 0; i < SEAT_CAP; i++)
+        if (s->seats[i].booked && s->seats[i].t.id == id) return 1;
+    for (Node *c = s->head; c; c = c->next)
+        if (c->t.id == id) return 1;
+    return 0;
 }
 
-static void clearWaitQueue(WaitQueue *q) {
-    while (dequeueTraveler(q, NULL)) {
-        /* Release all remaining queued nodes. */
-    }
+static int enqueue(BookingSystem *s, Traveler t) {
+    if (s->waitCount >= WAIT_CAP) return 0;
+    Node *n = (Node *)malloc(sizeof(Node));
+    if (!n) return 0;
+    n->t = t; n->next = NULL;
+    if (!s->tail) s->head = s->tail = n;
+    else { s->tail->next = n; s->tail = n; }
+    return ++s->waitCount;
 }
 
-static void bookNewTicket(BookingSystem *sys) {
+static int dequeue(BookingSystem *s, Traveler *out) {
+    if (!s->head) return 0;
+    Node *f = s->head;
+    if (out) *out = f->t;
+    s->head = f->next;
+    if (!s->head) s->tail = NULL;
+    free(f); s->waitCount--; return 1;
+}
+
+static void bookTicket(BookingSystem *s) {
     Traveler t;
-    int seatIdx;
-
-    if (!readInteger("Enter Traveler ID: ", &t.travelerId)) {
-        return;
+    if (!readInt("Traveler ID: ", &t.id) || t.id <= 0) return;
+    if (isDuplicate(s, t.id)) {
+        printf("  [Error] ID %d already exists.\n", t.id); return;
     }
-    if (t.travelerId <= 0) {
-        printf("  [Error] Traveler ID must be positive.\n");
-        return;
-    }
-    if (isDuplicateId(sys, t.travelerId)) {
-        printf("  [Error] Traveler ID %d already registered.\n",
-               t.travelerId);
-        return;
-    }
-
-    if (!readNonEmpty("Enter Full Name: ", t.fullName,
-                      sizeof(t.fullName))) {
-        return;
-    }
-    if (!readInteger("Enter Age: ", &t.age) ||
-        t.age < 1 || t.age > 120) {
-        printf("  [Error] Age must be between 1 and 120.\n");
-        return;
-    }
-    if (!readNonEmpty("Enter Boarding Station: ", t.source,
-                      sizeof(t.source))) {
-        return;
-    }
-    if (!readNonEmpty("Enter Destination Station: ", t.destination,
-                      sizeof(t.destination))) {
-        return;
-    }
-
-    seatIdx = findOpenSeat(sys);
-    if (seatIdx != -1) {
-        generatePnr(sys, t.pnr, sizeof(t.pnr));
-        sys->seats[seatIdx].isBooked = 1;
-        sys->seats[seatIdx].occupant = t;
-        printf("\n  Status : CONFIRMED\n");
-        printf("  PNR    : %s | Seat: %s\n",
-               t.pnr, sys->seats[seatIdx].seatCode);
-        printf("  Route  : %s -> %s\n", t.source, t.destination);
-    } else if (sys->waitlist.count < WAITLIST_LIMIT) {
-        generatePnr(sys, t.pnr, sizeof(t.pnr));
-        if (enqueueTraveler(&sys->waitlist, &t)) {
-            printf("\n  Status   : WAITLISTED (WL-%d)\n",
-                   sys->waitlist.count);
-            printf("  PNR      : %s | ID: %d\n",
-                   t.pnr, t.travelerId);
-            printf("  Message  : Coach full; queued in FIFO order.\n");
+    if (!readLine("Full Name: ", t.name, sizeof(t.name))) return;
+    if (!readInt("Age: ", &t.age) || t.age < 1 || t.age > 120) return;
+    if (!readLine("Source: ", t.src, sizeof(t.src))) return;
+    if (!readLine("Destination: ", t.dst, sizeof(t.dst))) return;
+    snprintf(t.pnr, sizeof(t.pnr), "PNR%d", s->nextPnr++);
+    for (int i = 0; i < SEAT_CAP; i++) {
+        if (!s->seats[i].booked) {
+            s->seats[i].booked = 1; s->seats[i].t = t;
+            printf("  CONFIRMED | %s | %s | %s->%s\n",
+                   t.pnr, s->seats[i].code, t.src, t.dst);
+            return;
         }
-    } else {
-        printf("\n  [Rejected] Coach and waitlist are both full.\n");
     }
+    int pos = enqueue(s, t);
+    if (pos) printf("  WAITLISTED (WL-%d) | %s\n", pos, t.pnr);
+    else printf("  [Rejected] Coach and waitlist are full.\n");
 }
 
-static void cancelBooking(BookingSystem *sys) {
-    int id, i;
-    Traveler promoted;
-
-    if (!readInteger("Enter Traveler ID to cancel: ", &id)) {
-        return;
-    }
-
-    for (i = 0; i < SEAT_CAPACITY; i++) {
-        if (sys->seats[i].isBooked &&
-            sys->seats[i].occupant.travelerId == id) {
-            printf("\n  Cancelled PNR %s (%s) from seat %s.\n",
-                   sys->seats[i].occupant.pnr,
-                   sys->seats[i].occupant.fullName,
-                   sys->seats[i].seatCode);
-            sys->seats[i].isBooked = 0;
-
-            if (dequeueTraveler(&sys->waitlist, &promoted)) {
-                sys->seats[i].isBooked = 1;
-                sys->seats[i].occupant = promoted;
-                printf("  Promoted  : %s (ID %d, %s)\n",
-                       promoted.fullName, promoted.travelerId,
-                       promoted.pnr);
-                printf("  Assigned  : Seat %s (CONFIRMED)\n",
-                       sys->seats[i].seatCode);
+static void cancelTicket(BookingSystem *s) {
+    int id; Traveler next;
+    if (!readInt("Cancel Traveler ID: ", &id)) return;
+    for (int i = 0; i < SEAT_CAP; i++) {
+        if (s->seats[i].booked && s->seats[i].t.id == id) {
+            printf("  Cancelled %s (%s) from %s.\n",
+                   s->seats[i].t.pnr, s->seats[i].t.name,
+                   s->seats[i].code);
+            if (dequeue(s, &next)) {
+                s->seats[i].t = next;
+                printf("  Promoted %s (%s) -> %s\n",
+                       next.name, next.pnr, s->seats[i].code);
             } else {
-                printf("  Seat %s is now available.\n",
-                       sys->seats[i].seatCode);
+                s->seats[i].booked = 0;
+                printf("  Seat %s now AVAILABLE.\n", s->seats[i].code);
             }
             return;
         }
     }
-
-    printf("  [Error] No confirmed booking found for ID %d.\n", id);
+    printf("  [Error] No confirmed booking for ID %d.\n", id);
 }
 
-static void searchTicket(const BookingSystem *sys) {
-    char query[LINE_SIZE];
-    int i, pos = 1, idQuery = -1;
-    char *endPtr = NULL;
-    QueueNode *curr;
-
-    if (!readNonEmpty("Enter Traveler ID or PNR: ", query,
-                      sizeof(query))) {
-        return;
-    }
-    idQuery = (int)strtol(query, &endPtr, 10);
-    if (endPtr == query || *endPtr != '\0') {
-        idQuery = -1;
-    }
-
-    for (i = 0; i < SEAT_CAPACITY; i++) {
-        const Traveler *t = &sys->seats[i].occupant;
-        if (sys->seats[i].isBooked &&
-            (strcmp(t->pnr, query) == 0 ||
-             (idQuery > 0 && t->travelerId == idQuery))) {
-            printf("\n  Status   : CONFIRMED | Seat: %s\n",
-                   sys->seats[i].seatCode);
-            printf("  PNR      : %s | ID: %d | Age: %d\n",
-                   t->pnr, t->travelerId, t->age);
-            printf("  Traveler : %s\n", t->fullName);
-            printf("  Route    : %s -> %s\n",
-                   t->source, t->destination);
+static void searchTicket(const BookingSystem *s) {
+    char q[32], *end; int pos = 1;
+    if (!readLine("Search ID or PNR: ", q, sizeof(q))) return;
+    long id = strtol(q, &end, 10);
+    int isId = (end != q && *end == '\0');
+    for (int i = 0; i < SEAT_CAP; i++) {
+        const Traveler *t = &s->seats[i].t;
+        if (s->seats[i].booked &&
+            (!strcmp(t->pnr, q) || (isId && t->id == id))) {
+            printf("  CONFIRMED %s | %s | %s | %s->%s\n",
+                   s->seats[i].code, t->pnr, t->name, t->src, t->dst);
             return;
         }
     }
-
-    for (curr = sys->waitlist.head; curr != NULL; curr = curr->next) {
-        const Traveler *t = &curr->traveler;
-        if (strcmp(t->pnr, query) == 0 ||
-            (idQuery > 0 && t->travelerId == idQuery)) {
-            printf("\n  Status   : WAITLISTED (Position WL-%d)\n", pos);
-            printf("  PNR      : %s | ID: %d | Age: %d\n",
-                   t->pnr, t->travelerId, t->age);
-            printf("  Traveler : %s\n", t->fullName);
-            printf("  Route    : %s -> %s\n",
-                   t->source, t->destination);
+    for (Node *c = s->head; c; c = c->next, pos++) {
+        if (!strcmp(c->t.pnr, q) || (isId && c->t.id == id)) {
+            printf("  WL-%d | %s | %s | %s->%s\n",
+                   pos, c->t.pnr, c->t.name, c->t.src, c->t.dst);
             return;
         }
-        pos++;
     }
-
-    printf("  [Info] No record found for '%s'.\n", query);
+    printf("  [Info] No record found for '%s'.\n", q);
 }
 
-static void printSeatChart(const BookingSystem *sys) {
-    int i, booked = 0;
-
-    printf("\n--- RESERVATION CHART: %s ---\n", TRAIN_LABEL);
-    for (i = 0; i < SEAT_CAPACITY; i++) {
-        if (sys->seats[i].isBooked) {
-            const Traveler *t = &sys->seats[i].occupant;
-            printf("  %s | %s | ID:%d | %s (%d) | %s->%s\n",
-                   sys->seats[i].seatCode, t->pnr, t->travelerId,
-                   t->fullName, t->age, t->source, t->destination);
-            booked++;
-        } else {
-            printf("  %s | [AVAILABLE]\n", sys->seats[i].seatCode);
-        }
+static void showStatus(const BookingSystem *s) {
+    int used = 0, pos = 1;
+    printf("\n--- COACH CHART: %s ---\n", TRAIN_NAME);
+    for (int i = 0; i < SEAT_CAP; i++) {
+        const Traveler *t = &s->seats[i].t;
+        if (s->seats[i].booked) {
+            printf("  %s | %s | ID:%d | %s | %s->%s\n",
+                   s->seats[i].code, t->pnr, t->id,
+                   t->name, t->src, t->dst);
+            used++;
+        } else printf("  %s | [AVAILABLE]\n", s->seats[i].code);
     }
-    printf("Booked: %d/%d | Available: %d | Waitlisted: %d/%d\n",
-           booked, SEAT_CAPACITY, SEAT_CAPACITY - booked,
-           sys->waitlist.count, WAITLIST_LIMIT);
-}
-
-static void printWaitQueue(const BookingSystem *sys) {
-    const QueueNode *curr = sys->waitlist.head;
-    int pos = 1;
-
-    printf("\n--- WAITING LIST QUEUE (FIFO) ---\n");
-    if (curr == NULL) {
-        printf("  Waiting list is currently empty.\n");
-        return;
-    }
-    while (curr != NULL) {
-        const Traveler *t = &curr->traveler;
-        printf("  WL-%d | %s | ID:%d | %s (%d) | %s->%s\n",
-               pos++, t->pnr, t->travelerId, t->fullName,
-               t->age, t->source, t->destination);
-        curr = curr->next;
-    }
-    printf("Total waiting: %d/%d\n",
-           sys->waitlist.count, WAITLIST_LIMIT);
-}
-
-static void displayMenu(void) {
-    printf("\n==============================================\n");
-    printf("  RAILWAY RESERVATION & WAITING LIST SYSTEM\n");
-    printf("  Train: %s\n", TRAIN_LABEL);
-    printf("==============================================\n");
-    printf("  1. Book New Ticket\n");
-    printf("  2. Cancel Confirmed Ticket\n");
-    printf("  3. Search Ticket (ID or PNR)\n");
-    printf("  4. View Reservation Chart\n");
-    printf("  5. View Waiting List Queue\n");
-    printf("  6. Exit\n");
+    printf("Booked: %d/%d | Free: %d | Waiting: %d/%d\n", used,
+           SEAT_CAP, SEAT_CAP - used, s->waitCount, WAIT_CAP);
+    if (!s->head) printf("Waiting list: (empty)\n");
+    for (Node *c = s->head; c; c = c->next)
+        printf("  WL-%d | %s | ID:%d | %s | %s->%s\n", pos++,
+               c->t.pnr, c->t.id, c->t.name, c->t.src, c->t.dst);
 }
 
 int main(void) {
-    BookingSystem sys;
-    int choice;
-
-    initSystem(&sys);
-
+    BookingSystem sys; int ch; initSystem(&sys);
     while (1) {
-        displayMenu();
-        if (!readInteger("Select option (1-6): ", &choice)) {
-            clearWaitQueue(&sys.waitlist);
-            break;
-        }
-        switch (choice) {
-            case 1:
-                bookNewTicket(&sys);
-                break;
-            case 2:
-                cancelBooking(&sys);
-                break;
-            case 3:
-                searchTicket(&sys);
-                break;
-            case 4:
-                printSeatChart(&sys);
-                break;
-            case 5:
-                printWaitQueue(&sys);
-                break;
-            case 6:
-                clearWaitQueue(&sys.waitlist);
-                printf("\nMemory released. Exiting system. Goodbye!\n");
-                return 0;
-            default:
-                printf("  [Error] Choose a valid option (1-6).\n");
-                break;
-        }
+        printf("\n=== RAILWAY RESERVATION & WAITING LIST ===\n");
+        printf("1.Book 2.Cancel 3.Search 4.Status 5.Exit\n");
+        if (!readInt("Choice: ", &ch)) break;
+        if (ch == 1) bookTicket(&sys);
+        else if (ch == 2) cancelTicket(&sys);
+        else if (ch == 3) searchTicket(&sys);
+        else if (ch == 4) showStatus(&sys);
+        else if (ch == 5) { printf("Memory freed. Bye!\n"); break; }
+        else printf("  [Error] Choose 1-5.\n");
     }
+    while (dequeue(&sys, NULL)) {}
     return 0;
 }

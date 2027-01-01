@@ -1,456 +1,203 @@
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 201
-Enter Full Name: Karthik Nair
-Enter Age: 28
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Mangaluru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 201
+Full Name: Karthik Nair
+Age: 28
+Source: Bengaluru
+Destination: Mangaluru
+  CONFIRMED | PNR5001 | C1-01 | Bengaluru->Mangaluru
 
-  Status : CONFIRMED
-  PNR    : PNR5001 | Seat: C1-01
-  Route  : Bengaluru -> Mangaluru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 202
+Full Name: Sneha Kulkarni
+Age: 24
+Source: Bengaluru
+Destination: Mysuru
+  CONFIRMED | PNR5002 | C1-02 | Bengaluru->Mysuru
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 202
-Enter Full Name: Sneha Kulkarni
-Enter Age: 24
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Mysuru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 203
+Full Name: Rohan Shetty
+Age: 32
+Source: Mandya
+Destination: Mangaluru
+  CONFIRMED | PNR5003 | C1-03 | Mandya->Mangaluru
 
-  Status : CONFIRMED
-  PNR    : PNR5002 | Seat: C1-02
-  Route  : Bengaluru -> Mysuru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 204
+Full Name: Meera Iyer
+Age: 29
+Source: Bengaluru
+Destination: Hassan
+  CONFIRMED | PNR5004 | C1-04 | Bengaluru->Hassan
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 203
-Enter Full Name: Rohan Shetty
-Enter Age: 32
-Enter Boarding Station: Mandya
-Enter Destination Station: Mangaluru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 205
+Full Name: Vikram Gowda
+Age: 41
+Source: Mysuru
+Destination: Udupi
+  CONFIRMED | PNR5005 | C1-05 | Mysuru->Udupi
 
-  Status : CONFIRMED
-  PNR    : PNR5003 | Seat: C1-03
-  Route  : Mandya -> Mangaluru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 206
+Full Name: Pooja Deshmukh
+Age: 26
+Source: Bengaluru
+Destination: Hubballi
+  CONFIRMED | PNR5006 | C1-06 | Bengaluru->Hubballi
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 204
-Enter Full Name: Meera Iyer
-Enter Age: 29
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Hassan
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 201
+  [Error] ID 201 already exists.
 
-  Status : CONFIRMED
-  PNR    : PNR5004 | Seat: C1-04
-  Route  : Bengaluru -> Hassan
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 207
+Full Name: Arjun Menon
+Age: 35
+Source: Bengaluru
+Destination: Mangaluru
+  WAITLISTED (WL-1) | PNR5007
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 205
-Enter Full Name: Vikram Gowda
-Enter Age: 41
-Enter Boarding Station: Mysuru
-Enter Destination Station: Udupi
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 208
+Full Name: Divya Hegde
+Age: 22
+Source: Hassan
+Destination: Udupi
+  WAITLISTED (WL-2) | PNR5008
 
-  Status : CONFIRMED
-  PNR    : PNR5005 | Seat: C1-05
-  Route  : Mysuru -> Udupi
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 209
+Full Name: Suresh Babu
+Age: 47
+Source: Bengaluru
+Destination: Mysuru
+  WAITLISTED (WL-3) | PNR5009
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 206
-Enter Full Name: Pooja Deshmukh
-Enter Age: 26
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Hubballi
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 210
+Full Name: Nisha Verma
+Age: 30
+Source: Mysuru
+Destination: Hubballi
+  WAITLISTED (WL-4) | PNR5010
 
-  Status : CONFIRMED
-  PNR    : PNR5006 | Seat: C1-06
-  Route  : Bengaluru -> Hubballi
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 211
+Full Name: Kiran Rao
+Age: 27
+Source: Bengaluru
+Destination: Hassan
+  WAITLISTED (WL-5) | PNR5011
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 201
-  [Error] Traveler ID 201 already registered.
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 212
+Full Name: Aditi Joshi
+Age: 23
+Source: Bengaluru
+Destination: Mangaluru
+  [Rejected] Coach and waitlist are full.
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 207
-Enter Full Name: Arjun Menon
-Enter Age: 35
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Mangaluru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 4
 
-  Status   : WAITLISTED (WL-1)
-  PNR      : PNR5007 | ID: 207
-  Message  : Coach full; queued in FIFO order.
+--- COACH CHART: 16517 - KSR Bengaluru Express ---
+  C1-01 | PNR5001 | ID:201 | Karthik Nair | Bengaluru->Mangaluru
+  C1-02 | PNR5002 | ID:202 | Sneha Kulkarni | Bengaluru->Mysuru
+  C1-03 | PNR5003 | ID:203 | Rohan Shetty | Mandya->Mangaluru
+  C1-04 | PNR5004 | ID:204 | Meera Iyer | Bengaluru->Hassan
+  C1-05 | PNR5005 | ID:205 | Vikram Gowda | Mysuru->Udupi
+  C1-06 | PNR5006 | ID:206 | Pooja Deshmukh | Bengaluru->Hubballi
+Booked: 6/6 | Free: 0 | Waiting: 5/5
+  WL-1 | PNR5007 | ID:207 | Arjun Menon | Bengaluru->Mangaluru
+  WL-2 | PNR5008 | ID:208 | Divya Hegde | Hassan->Udupi
+  WL-3 | PNR5009 | ID:209 | Suresh Babu | Bengaluru->Mysuru
+  WL-4 | PNR5010 | ID:210 | Nisha Verma | Mysuru->Hubballi
+  WL-5 | PNR5011 | ID:211 | Kiran Rao | Bengaluru->Hassan
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 208
-Enter Full Name: Divya Hegde
-Enter Age: 22
-Enter Boarding Station: Hassan
-Enter Destination Station: Udupi
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 3
+Search ID or PNR: 202
+  CONFIRMED C1-02 | PNR5002 | Sneha Kulkarni | Bengaluru->Mysuru
 
-  Status   : WAITLISTED (WL-2)
-  PNR      : PNR5008 | ID: 208
-  Message  : Coach full; queued in FIFO order.
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 3
+Search ID or PNR: PNR5008
+  WL-2 | PNR5008 | Divya Hegde | Hassan->Udupi
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 209
-Enter Full Name: Suresh Babu
-Enter Age: 47
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Mysuru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 2
+Cancel Traveler ID: 999
+  [Error] No confirmed booking for ID 999.
 
-  Status   : WAITLISTED (WL-3)
-  PNR      : PNR5009 | ID: 209
-  Message  : Coach full; queued in FIFO order.
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 2
+Cancel Traveler ID: 208
+  [Error] No confirmed booking for ID 208.
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 210
-Enter Full Name: Nisha Verma
-Enter Age: 30
-Enter Boarding Station: Mysuru
-Enter Destination Station: Hubballi
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 2
+Cancel Traveler ID: 202
+  Cancelled PNR5002 (Sneha Kulkarni) from C1-02.
+  Promoted Arjun Menon (PNR5007) -> C1-02
 
-  Status   : WAITLISTED (WL-4)
-  PNR      : PNR5010 | ID: 210
-  Message  : Coach full; queued in FIFO order.
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 2
+Cancel Traveler ID: 205
+  Cancelled PNR5005 (Vikram Gowda) from C1-05.
+  Promoted Divya Hegde (PNR5008) -> C1-05
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 211
-Enter Full Name: Kiran Rao
-Enter Age: 27
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Hassan
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 4
 
-  Status   : WAITLISTED (WL-5)
-  PNR      : PNR5011 | ID: 211
-  Message  : Coach full; queued in FIFO order.
+--- COACH CHART: 16517 - KSR Bengaluru Express ---
+  C1-01 | PNR5001 | ID:201 | Karthik Nair | Bengaluru->Mangaluru
+  C1-02 | PNR5007 | ID:207 | Arjun Menon | Bengaluru->Mangaluru
+  C1-03 | PNR5003 | ID:203 | Rohan Shetty | Mandya->Mangaluru
+  C1-04 | PNR5004 | ID:204 | Meera Iyer | Bengaluru->Hassan
+  C1-05 | PNR5008 | ID:208 | Divya Hegde | Hassan->Udupi
+  C1-06 | PNR5006 | ID:206 | Pooja Deshmukh | Bengaluru->Hubballi
+Booked: 6/6 | Free: 0 | Waiting: 3/5
+  WL-1 | PNR5009 | ID:209 | Suresh Babu | Bengaluru->Mysuru
+  WL-2 | PNR5010 | ID:210 | Nisha Verma | Mysuru->Hubballi
+  WL-3 | PNR5011 | ID:211 | Kiran Rao | Bengaluru->Hassan
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 212
-Enter Full Name: Aditi Joshi
-Enter Age: 23
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Mangaluru
-
-  [Rejected] Coach and waitlist are both full.
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 4
-
---- RESERVATION CHART: 16517 - KSR Bengaluru Express ---
-  C1-01 | PNR5001 | ID:201 | Karthik Nair (28) | Bengaluru->Mangaluru
-  C1-02 | PNR5002 | ID:202 | Sneha Kulkarni (24) | Bengaluru->Mysuru
-  C1-03 | PNR5003 | ID:203 | Rohan Shetty (32) | Mandya->Mangaluru
-  C1-04 | PNR5004 | ID:204 | Meera Iyer (29) | Bengaluru->Hassan
-  C1-05 | PNR5005 | ID:205 | Vikram Gowda (41) | Mysuru->Udupi
-  C1-06 | PNR5006 | ID:206 | Pooja Deshmukh (26) | Bengaluru->Hubballi
-Booked: 6/6 | Available: 0 | Waitlisted: 5/5
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 5
-
---- WAITING LIST QUEUE (FIFO) ---
-  WL-1 | PNR5007 | ID:207 | Arjun Menon (35) | Bengaluru->Mangaluru
-  WL-2 | PNR5008 | ID:208 | Divya Hegde (22) | Hassan->Udupi
-  WL-3 | PNR5009 | ID:209 | Suresh Babu (47) | Bengaluru->Mysuru
-  WL-4 | PNR5010 | ID:210 | Nisha Verma (30) | Mysuru->Hubballi
-  WL-5 | PNR5011 | ID:211 | Kiran Rao (27) | Bengaluru->Hassan
-Total waiting: 5/5
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 3
-Enter Traveler ID or PNR: 202
-
-  Status   : CONFIRMED | Seat: C1-02
-  PNR      : PNR5002 | ID: 202 | Age: 24
-  Traveler : Sneha Kulkarni
-  Route    : Bengaluru -> Mysuru
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 3
-Enter Traveler ID or PNR: PNR5008
-
-  Status   : WAITLISTED (Position WL-2)
-  PNR      : PNR5008 | ID: 208 | Age: 22
-  Traveler : Divya Hegde
-  Route    : Hassan -> Udupi
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 2
-Enter Traveler ID to cancel: 999
-  [Error] No confirmed booking found for ID 999.
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 2
-Enter Traveler ID to cancel: 208
-  [Error] No confirmed booking found for ID 208.
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 2
-Enter Traveler ID to cancel: 202
-
-  Cancelled PNR PNR5002 (Sneha Kulkarni) from seat C1-02.
-  Promoted  : Arjun Menon (ID 207, PNR5007)
-  Assigned  : Seat C1-02 (CONFIRMED)
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 2
-Enter Traveler ID to cancel: 205
-
-  Cancelled PNR PNR5005 (Vikram Gowda) from seat C1-05.
-  Promoted  : Divya Hegde (ID 208, PNR5008)
-  Assigned  : Seat C1-05 (CONFIRMED)
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 4
-
---- RESERVATION CHART: 16517 - KSR Bengaluru Express ---
-  C1-01 | PNR5001 | ID:201 | Karthik Nair (28) | Bengaluru->Mangaluru
-  C1-02 | PNR5007 | ID:207 | Arjun Menon (35) | Bengaluru->Mangaluru
-  C1-03 | PNR5003 | ID:203 | Rohan Shetty (32) | Mandya->Mangaluru
-  C1-04 | PNR5004 | ID:204 | Meera Iyer (29) | Bengaluru->Hassan
-  C1-05 | PNR5008 | ID:208 | Divya Hegde (22) | Hassan->Udupi
-  C1-06 | PNR5006 | ID:206 | Pooja Deshmukh (26) | Bengaluru->Hubballi
-Booked: 6/6 | Available: 0 | Waitlisted: 3/5
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 5
-
---- WAITING LIST QUEUE (FIFO) ---
-  WL-1 | PNR5009 | ID:209 | Suresh Babu (47) | Bengaluru->Mysuru
-  WL-2 | PNR5010 | ID:210 | Nisha Verma (30) | Mysuru->Hubballi
-  WL-3 | PNR5011 | ID:211 | Kiran Rao (27) | Bengaluru->Hassan
-Total waiting: 3/5
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 6
-
-Memory released. Exiting system. Goodbye!
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 5
+Memory freed. Bye!

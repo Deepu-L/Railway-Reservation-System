@@ -1,123 +1,53 @@
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): abc
-  [Error] Please enter a valid integer.
-Select option (1-6): 9
-  [Error] Choose a valid option (1-6).
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: abc
+  [Error] Enter a valid integer.
+Choice: 9
+  [Error] Choose 1-5.
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 301
-Enter Full Name: Aravind Kumar
-Enter Age: 31
-Enter Boarding Station: Bengaluru
-Enter Destination Station: Mysuru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 301
+Full Name: Aravind Kumar
+Age: 31
+Source: Bengaluru
+Destination: Mysuru
+  CONFIRMED | PNR5001 | C1-01 | Bengaluru->Mysuru
 
-  Status : CONFIRMED
-  PNR    : PNR5001 | Seat: C1-01
-  Route  : Bengaluru -> Mysuru
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 1
+Traveler ID: 302
+Full Name: Lakshmi Devi
+Age: 27
+Source: Mysuru
+Destination: Hassan
+  CONFIRMED | PNR5002 | C1-02 | Mysuru->Hassan
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 1
-Enter Traveler ID: 302
-Enter Full Name: Lakshmi Devi
-Enter Age: 27
-Enter Boarding Station: Mysuru
-Enter Destination Station: Hassan
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 2
+Cancel Traveler ID: 301
+  Cancelled PNR5001 (Aravind Kumar) from C1-01.
+  Seat C1-01 now AVAILABLE.
 
-  Status : CONFIRMED
-  PNR    : PNR5002 | Seat: C1-02
-  Route  : Mysuru -> Hassan
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 4
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 2
-Enter Traveler ID to cancel: 301
-
-  Cancelled PNR PNR5001 (Aravind Kumar) from seat C1-01.
-  Seat C1-01 is now available.
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 4
-
---- RESERVATION CHART: 16517 - KSR Bengaluru Express ---
+--- COACH CHART: 16517 - KSR Bengaluru Express ---
   C1-01 | [AVAILABLE]
-  C1-02 | PNR5002 | ID:302 | Lakshmi Devi (27) | Mysuru->Hassan
+  C1-02 | PNR5002 | ID:302 | Lakshmi Devi | Mysuru->Hassan
   C1-03 | [AVAILABLE]
   C1-04 | [AVAILABLE]
   C1-05 | [AVAILABLE]
   C1-06 | [AVAILABLE]
-Booked: 1/6 | Available: 5 | Waitlisted: 0/5
+Booked: 1/6 | Free: 5 | Waiting: 0/5
+Waiting list: (empty)
 
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 5
-
---- WAITING LIST QUEUE (FIFO) ---
-  Waiting list is currently empty.
-
-==============================================
-  RAILWAY RESERVATION & WAITING LIST SYSTEM
-  Train: 16517 - KSR Bengaluru Express
-==============================================
-  1. Book New Ticket
-  2. Cancel Confirmed Ticket
-  3. Search Ticket (ID or PNR)
-  4. View Reservation Chart
-  5. View Waiting List Queue
-  6. Exit
-Select option (1-6): 6
-
-Memory released. Exiting system. Goodbye!
+=== RAILWAY RESERVATION & WAITING LIST ===
+1.Book 2.Cancel 3.Search 4.Status 5.Exit
+Choice: 5
+Memory freed. Bye!
