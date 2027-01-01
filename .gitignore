@@ -1,0 +1,10 @@
+# Compiled binaries
+train_booking
+*.o
+*.out
+
+# macOS metadata
+.DS_Store
+
+# Temporary files
+/tmp/
