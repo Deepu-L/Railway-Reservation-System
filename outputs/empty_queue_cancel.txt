@@ -1,0 +1,123 @@
+
+==============================================
+  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  Train: 16517 - KSR Bengaluru Express
+==============================================
+  1. Book New Ticket
+  2. Cancel Confirmed Ticket
+  3. Search Ticket (ID or PNR)
+  4. View Reservation Chart
+  5. View Waiting List Queue
+  6. Exit
+Select option (1-6): abc
+  [Error] Please enter a valid integer.
+Select option (1-6): 9
+  [Error] Choose a valid option (1-6).
+
+==============================================
+  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  Train: 16517 - KSR Bengaluru Express
+==============================================
+  1. Book New Ticket
+  2. Cancel Confirmed Ticket
+  3. Search Ticket (ID or PNR)
+  4. View Reservation Chart
+  5. View Waiting List Queue
+  6. Exit
+Select option (1-6): 1
+Enter Traveler ID: 301
+Enter Full Name: Aravind Kumar
+Enter Age: 31
+Enter Boarding Station: Bengaluru
+Enter Destination Station: Mysuru
+
+  Status : CONFIRMED
+  PNR    : PNR5001 | Seat: C1-01
+  Route  : Bengaluru -> Mysuru
+
+==============================================
+  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  Train: 16517 - KSR Bengaluru Express
+==============================================
+  1. Book New Ticket
+  2. Cancel Confirmed Ticket
+  3. Search Ticket (ID or PNR)
+  4. View Reservation Chart
+  5. View Waiting List Queue
+  6. Exit
+Select option (1-6): 1
+Enter Traveler ID: 302
+Enter Full Name: Lakshmi Devi
+Enter Age: 27
+Enter Boarding Station: Mysuru
+Enter Destination Station: Hassan
+
+  Status : CONFIRMED
+  PNR    : PNR5002 | Seat: C1-02
+  Route  : Mysuru -> Hassan
+
+==============================================
+  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  Train: 16517 - KSR Bengaluru Express
+==============================================
+  1. Book New Ticket
+  2. Cancel Confirmed Ticket
+  3. Search Ticket (ID or PNR)
+  4. View Reservation Chart
+  5. View Waiting List Queue
+  6. Exit
+Select option (1-6): 2
+Enter Traveler ID to cancel: 301
+
+  Cancelled PNR PNR5001 (Aravind Kumar) from seat C1-01.
+  Seat C1-01 is now available.
+
+==============================================
+  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  Train: 16517 - KSR Bengaluru Express
+==============================================
+  1. Book New Ticket
+  2. Cancel Confirmed Ticket
+  3. Search Ticket (ID or PNR)
+  4. View Reservation Chart
+  5. View Waiting List Queue
+  6. Exit
+Select option (1-6): 4
+
+--- RESERVATION CHART: 16517 - KSR Bengaluru Express ---
+  C1-01 | [AVAILABLE]
+  C1-02 | PNR5002 | ID:302 | Lakshmi Devi (27) | Mysuru->Hassan
+  C1-03 | [AVAILABLE]
+  C1-04 | [AVAILABLE]
+  C1-05 | [AVAILABLE]
+  C1-06 | [AVAILABLE]
+Booked: 1/6 | Available: 5 | Waitlisted: 0/5
+
+==============================================
+  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  Train: 16517 - KSR Bengaluru Express
+==============================================
+  1. Book New Ticket
+  2. Cancel Confirmed Ticket
+  3. Search Ticket (ID or PNR)
+  4. View Reservation Chart
+  5. View Waiting List Queue
+  6. Exit
+Select option (1-6): 5
+
+--- WAITING LIST QUEUE (FIFO) ---
+  Waiting list is currently empty.
+
+==============================================
+  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  Train: 16517 - KSR Bengaluru Express
+==============================================
+  1. Book New Ticket
+  2. Cancel Confirmed Ticket
+  3. Search Ticket (ID or PNR)
+  4. View Reservation Chart
+  5. View Waiting List Queue
+  6. Exit
+Select option (1-6): 6
+
+Memory released. Exiting system. Goodbye!
