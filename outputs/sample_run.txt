@@ -1,6 +1,6 @@
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -21,7 +21,7 @@ Enter Destination Station: Mangaluru
   Route  : Bengaluru -> Mangaluru
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -42,7 +42,7 @@ Enter Destination Station: Mysuru
   Route  : Bengaluru -> Mysuru
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -63,7 +63,7 @@ Enter Destination Station: Mangaluru
   Route  : Mandya -> Mangaluru
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -84,7 +84,7 @@ Enter Destination Station: Hassan
   Route  : Bengaluru -> Hassan
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -105,7 +105,7 @@ Enter Destination Station: Udupi
   Route  : Mysuru -> Udupi
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -126,7 +126,7 @@ Enter Destination Station: Hubballi
   Route  : Bengaluru -> Hubballi
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -140,7 +140,7 @@ Enter Traveler ID: 201
   [Error] Traveler ID 201 already registered.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -161,7 +161,7 @@ Enter Destination Station: Mangaluru
   Message  : Coach full; queued in FIFO order.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -182,7 +182,7 @@ Enter Destination Station: Udupi
   Message  : Coach full; queued in FIFO order.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -203,7 +203,7 @@ Enter Destination Station: Mysuru
   Message  : Coach full; queued in FIFO order.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -224,7 +224,7 @@ Enter Destination Station: Hubballi
   Message  : Coach full; queued in FIFO order.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -245,7 +245,7 @@ Enter Destination Station: Hassan
   Message  : Coach full; queued in FIFO order.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -264,7 +264,7 @@ Enter Destination Station: Mangaluru
   [Rejected] Coach and waitlist are both full.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -285,7 +285,7 @@ Select option (1-6): 4
 Booked: 6/6 | Available: 0 | Waitlisted: 5/5
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -305,7 +305,7 @@ Select option (1-6): 5
 Total waiting: 5/5
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -323,7 +323,7 @@ Enter Traveler ID or PNR: 202
   Route    : Bengaluru -> Mysuru
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -341,7 +341,7 @@ Enter Traveler ID or PNR: PNR5008
   Route    : Hassan -> Udupi
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -355,7 +355,7 @@ Enter Traveler ID to cancel: 999
   [Error] No confirmed booking found for ID 999.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -369,7 +369,7 @@ Enter Traveler ID to cancel: 208
   [Error] No confirmed booking found for ID 208.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -386,7 +386,7 @@ Enter Traveler ID to cancel: 202
   Assigned  : Seat C1-02 (CONFIRMED)
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -403,7 +403,7 @@ Enter Traveler ID to cancel: 205
   Assigned  : Seat C1-05 (CONFIRMED)
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -424,7 +424,7 @@ Select option (1-6): 4
 Booked: 6/6 | Available: 0 | Waitlisted: 3/5
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -442,7 +442,7 @@ Select option (1-6): 5
 Total waiting: 3/5
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket

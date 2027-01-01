@@ -1,5 +1,5 @@
 /*
- * Train Ticket Booking and Waitlist Allocation System
+ * Railway Reservation and Waiting List System
  * Course: Project Management using Git (25BCSL307A)
  * Author: Deepu L (USN: 1AM25AI037)
  * Dept. of Artificial Intelligence & Machine Learning
@@ -389,7 +389,7 @@ static void printWaitQueue(const BookingSystem *sys) {
 
 static void displayMenu(void) {
     printf("\n==============================================\n");
-    printf("  TRAIN TICKET BOOKING & WAITLIST SYSTEM\n");
+    printf("  RAILWAY RESERVATION & WAITING LIST SYSTEM\n");
     printf("  Train: %s\n", TRAIN_LABEL);
     printf("==============================================\n");
     printf("  1. Book New Ticket\n");

@@ -1,6 +1,6 @@
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -15,7 +15,7 @@ Select option (1-6): 9
   [Error] Choose a valid option (1-6).
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -36,7 +36,7 @@ Enter Destination Station: Mysuru
   Route  : Bengaluru -> Mysuru
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -57,7 +57,7 @@ Enter Destination Station: Hassan
   Route  : Mysuru -> Hassan
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -73,7 +73,7 @@ Enter Traveler ID to cancel: 301
   Seat C1-01 is now available.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -94,7 +94,7 @@ Select option (1-6): 4
 Booked: 1/6 | Available: 5 | Waitlisted: 0/5
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket
@@ -109,7 +109,7 @@ Select option (1-6): 5
   Waiting list is currently empty.
 
 ==============================================
-  TRAIN TICKET BOOKING & WAITLIST SYSTEM
+  RAILWAY RESERVATION & WAITING LIST SYSTEM
   Train: 16517 - KSR Bengaluru Express
 ==============================================
   1. Book New Ticket

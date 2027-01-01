@@ -1,4 +1,4 @@
-# Train Ticket Booking and Waitlist Allocation System
+# Railway Reservation and Waiting List System
 
 A modular, menu-driven C application modeling fixed-capacity seat reservation and First-In-First-Out (FIFO) waiting-list promotion for **Train 16517 - KSR Bengaluru Express**.
 
